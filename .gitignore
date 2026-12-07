@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.sites-runtime/
+.sites-checkout/
+*.tmp
+*.zip
+*.tar.gz

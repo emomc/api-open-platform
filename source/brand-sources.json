@@ -1,0 +1,27 @@
+{
+  "schoolName": "内蒙古建筑职业技术大学",
+  "website": "https://www.imaa.edu.cn/",
+  "checkedOn": "2026-11-12",
+  "primaryColor": "#006ca5",
+  "colorReference": "https://www.imaa.edu.cn/css/style.css",
+  "headerReference": {
+    "page": "https://www.imaa.edu.cn/",
+    "stylesheet": "https://www.imaa.edu.cn/css/style.css",
+    "checkedOn": "2026-11-12",
+    "features": ["左侧校名标识", "右侧双行链接与导航", "透明页头叠在首屏图上", "滚动后蓝底固定并收紧", "移动端折叠菜单"]
+  },
+  "assets": [
+    {
+      "local": "dist/assets/imaa-logo.png",
+      "source": "https://www.imaa.edu.cn/images/logo2026.png",
+      "description": "学校官网现用校名校徽组合，使用原始透明图片。"
+    },
+    {
+      "local": "dist/assets/imaa-campus.jpg",
+      "source": "https://www.imaa.edu.cn/images/index_banner3.jpg",
+      "description": "学校官网首页校园建筑照片。"
+    }
+  ],
+  "coBuilders": ["学校信息部", "共建团队"],
+  "note": "共建关系由用户提供；团队名称未指定时使用“共建团队”。校方标识和照片不包含在 Public APIs 的 MIT 许可中。"
+}

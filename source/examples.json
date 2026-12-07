@@ -1,0 +1,757 @@
+{
+  "open-meteo-36f6f649": {
+    "title": "查询北京当前气温",
+    "endpoint": "https://api.open-meteo.com/v1/forecast?latitude=39.90&longitude=116.41&current=temperature_2m&timezone=Asia%2FShanghai",
+    "docs": "https://open-meteo.com/en/docs",
+    "params": [
+      [
+        "latitude / longitude",
+        "纬度和经度（十进制度）；示例为北京。"
+      ],
+      [
+        "current",
+        "填 temperature_2m 获取距地面两米处气温。"
+      ],
+      [
+        "timezone",
+        "使用 IANA 时区；示例返回北京时间。"
+      ]
+    ],
+    "result": "从 current.temperature_2m 取气温，用 current_units.temperature_2m 读取单位。",
+    "note": "免费公开接口适用于非商业用途；发布前核对服务条款及署名。",
+    "responseType": "json",
+    "check": "current.temperature_2m",
+    "verified": true,
+    "live": true
+  },
+  "open-meteo-4eabe4d5": {
+    "title": "查询北京当前气温",
+    "endpoint": "https://api.open-meteo.com/v1/forecast?latitude=39.90&longitude=116.41&current=temperature_2m&timezone=Asia%2FShanghai",
+    "docs": "https://open-meteo.com/en/docs",
+    "params": [
+      [
+        "latitude / longitude",
+        "纬度和经度（十进制度）；示例为北京。"
+      ],
+      [
+        "current",
+        "填 temperature_2m 获取距地面两米处气温。"
+      ],
+      [
+        "timezone",
+        "使用 IANA 时区；示例返回北京时间。"
+      ]
+    ],
+    "result": "从 current.temperature_2m 取气温，用 current_units.temperature_2m 读取单位。",
+    "note": "免费公开接口适用于非商业用途；发布前核对服务条款及署名。",
+    "responseType": "json",
+    "check": "current.temperature_2m",
+    "verified": true,
+    "live": true
+  },
+  "jsonplaceholder-a25bd675": {
+    "title": "读取第一篇模拟文章",
+    "endpoint": "https://jsonplaceholder.typicode.com/posts/1",
+    "docs": "https://jsonplaceholder.typicode.com/guide/",
+    "params": [
+      [
+        "1",
+        "文章 ID；可换成另一个存在的 ID。"
+      ]
+    ],
+    "result": "响应中的 id 是文章编号，title 和 body 是模拟的标题及正文。",
+    "note": "POST、PATCH 与 DELETE 的响应是模拟结果，写入不会持久化。",
+    "responseType": "json",
+    "check": "id",
+    "verified": true,
+    "live": true
+  },
+  "jsonplaceholder-9e04f97b": {
+    "title": "读取第一篇模拟文章",
+    "endpoint": "https://jsonplaceholder.typicode.com/posts/1",
+    "docs": "https://jsonplaceholder.typicode.com/guide/",
+    "params": [
+      [
+        "1",
+        "文章 ID；可换成另一个存在的 ID。"
+      ]
+    ],
+    "result": "响应中的 id 是文章编号，title 和 body 是模拟的标题及正文。",
+    "note": "POST、PATCH 与 DELETE 的响应是模拟结果，写入不会持久化。",
+    "responseType": "json",
+    "check": "id",
+    "verified": true,
+    "live": true
+  },
+  "dogs-084a8f0d": {
+    "title": "获取一张随机狗狗照片",
+    "endpoint": "https://dog.ceo/api/breeds/image/random",
+    "docs": "https://dog.ceo/dog-api/documentation/random",
+    "params": [],
+    "result": "status 为 success 时，把 message 中的图片地址用在 <img> 的 src。",
+    "note": "可以用 /api/breeds/image/random/3 获取多张图片；多张时 message 是数组。",
+    "responseType": "json",
+    "check": "message",
+    "verified": true,
+    "live": true
+  },
+  "github-e0994ace": {
+    "title": "读取 Public APIs 仓库信息",
+    "endpoint": "https://api.github.com/repos/public-apis/public-apis",
+    "docs": "https://docs.github.com/en/rest/repos/repos#get-a-repository",
+    "params": [
+      [
+        "public-apis / public-apis",
+        "路径里的组织名与仓库名，替换后可查询其他公开仓库。"
+      ]
+    ],
+    "result": "读取 full_name、stargazers_count 和 html_url，显示仓库名称、星标数与链接。",
+    "note": "公开仓库的这一请求可匿名执行；私有仓库及部分操作需要权限和令牌。",
+    "responseType": "json",
+    "check": "full_name",
+    "verified": true,
+    "live": true
+  },
+  "pok-api-06393c4c": {
+    "title": "读取皮卡丘图鉴资料",
+    "endpoint": "https://pokeapi.co/api/v2/pokemon/pikachu/",
+    "docs": "https://pokeapi.co/docs/v2#pokemon",
+    "params": [
+      [
+        "pikachu",
+        "宝可梦英文名称或数字 ID；例如 25 对应皮卡丘。"
+      ]
+    ],
+    "result": "name 是名称，types 是属性，sprites.front_default 是正面小图地址。",
+    "note": "遵守 PokéAPI 的公平使用规则，缓存常用资料，避免重复请求。",
+    "responseType": "json",
+    "check": "sprites.front_default",
+    "verified": true,
+    "live": true
+  },
+  "cat-facts-c13fc631": {
+    "title": "获取一条随机猫咪知识",
+    "endpoint": "https://catfact.ninja/fact",
+    "docs": "https://catfact.ninja/",
+    "params": [],
+    "result": "取 fact 作为展示文案，length 是文案长度。",
+    "note": "返回内容是英文；需要中文显示时，保留原文或自行翻译。",
+    "responseType": "json",
+    "check": "fact",
+    "verified": true,
+    "live": true
+  },
+  "open-library-ff4c58f6": {
+    "title": "按书名搜索《傲慢与偏见》",
+    "endpoint": "https://openlibrary.org/search.json?title=pride%20and%20prejudice&limit=3&fields=key%2Ctitle%2Cauthor_name%2Cfirst_publish_year",
+    "docs": "https://openlibrary.org/dev/docs/api/search",
+    "params": [
+      [
+        "title",
+        "搜索书名；请求时对空格和特殊字符做 URL 编码。"
+      ],
+      [
+        "limit / fields",
+        "返回条数和所需字段，控制响应体大小。"
+      ]
+    ],
+    "result": "在 docs 数组中读取 title、author_name 和 first_publish_year。",
+    "note": "key 是作品标识；需要 ISBN、封面或具体译本时，再查版本记录。",
+    "responseType": "json",
+    "check": "docs.0.title",
+    "verified": true,
+    "live": true
+  },
+  "frankfurter-86e258ec": {
+    "title": "查询美元兑人民币汇率",
+    "endpoint": "https://api.frankfurter.dev/v2/rate/USD/CNY",
+    "docs": "https://frankfurter.dev/",
+    "params": [
+      [
+        "USD / CNY",
+        "路径中的基准货币和目标货币，使用三字母货币代码。"
+      ]
+    ],
+    "result": "用响应里的 rate 换算；例如 100 美元对应 100 × rate 人民币。",
+    "note": "date 是报价日期，周末常显示上一个交易日。这个报价不含支付机构手续费。",
+    "responseType": "json",
+    "check": "rate",
+    "verified": true,
+    "live": true
+  },
+  "nager-date-d5c1c615": {
+    "title": "查看美国 2026 年公共假日",
+    "endpoint": "https://date.nager.at/api/v3/PublicHolidays/2026/US",
+    "docs": "https://date.nager.at/Api",
+    "params": [
+      [
+        "2026 / US",
+        "年份和 ISO 3166-1 二字母国家代码。"
+      ]
+    ],
+    "result": "返回数组；date 是当地日期，localName 是当地语言名称，global 表示是否全国适用。",
+    "note": "按当地日历显示 date，避免转换成 UTC 时间戳后跨日。",
+    "responseType": "json",
+    "check": "0.date",
+    "verified": true,
+    "live": true
+  },
+  "jikan-7a51be3f": {
+    "title": "按标题搜索《星际牛仔》",
+    "endpoint": "https://api.jikan.moe/v4/anime?q=cowboy%20bebop&limit=3",
+    "docs": "https://docs.api.jikan.moe/",
+    "params": [
+      [
+        "q",
+        "搜索关键词；示例用英文名称。"
+      ],
+      [
+        "limit",
+        "返回条数，这里限制为 3。"
+      ]
+    ],
+    "result": "从 data 读取 mal_id、title 和 images。使用 mal_id 进一步查询详情。",
+    "note": "Jikan 是非官方 MyAnimeList 接口，分页与限流以 Jikan 文档为准。",
+    "responseType": "json",
+    "check": "data.0.mal_id",
+    "verified": false,
+    "live": false
+  },
+  "randomuser-359ad67c": {
+    "title": "生成一条可复现的测试用户",
+    "endpoint": "https://randomuser.me/api/?results=1&seed=api-tujian&inc=name%2Cnat",
+    "docs": "https://randomuser.me/documentation",
+    "params": [
+      [
+        "results",
+        "需要生成的记录数。"
+      ],
+      [
+        "seed",
+        "固定种子便于复现测试数据。"
+      ],
+      [
+        "inc",
+        "示例只返回姓名与国籍字段。"
+      ]
+    ],
+    "result": "results[0].name 是姓名对象，nat 是国籍代码。",
+    "note": "这些数据是模拟样本。需要固定长期测试夹具时，可保存样本并锁定 API 版本。",
+    "responseType": "json",
+    "check": "results.0.name",
+    "verified": true,
+    "live": true
+  },
+  "ipify-f9a2b4b5": {
+    "title": "获取请求方的公网 IPv4",
+    "endpoint": "https://api.ipify.org/?format=json",
+    "docs": "https://www.ipify.org/",
+    "params": [
+      [
+        "format",
+        "填 json 返回 JSON；不传时通常返回纯文本。"
+      ]
+    ],
+    "result": "读取 ip。结果是发出请求的网络出口地址，可能是 VPN 或代理地址。",
+    "note": "浏览器和服务端分别调用会得到各自的出口 IP。",
+    "responseType": "json",
+    "check": "ip",
+    "verified": true,
+    "live": false
+  },
+  "free-dictionary-86f38ac5": {
+    "title": "查询英文单词 hello",
+    "endpoint": "https://api.dictionaryapi.dev/api/v2/entries/en/hello",
+    "docs": "https://dictionaryapi.dev/",
+    "params": [
+      [
+        "en / hello",
+        "语言代码和单词，单词放在路径中并做 URL 编码。"
+      ]
+    ],
+    "result": "返回数组。meanings 包含词性与释义；phonetics 可能包含音标和音频。",
+    "note": "音频 URL 不保证存在；为单词不存在的情况处理 404。",
+    "responseType": "json",
+    "check": "0.meanings",
+    "verified": true,
+    "live": true
+  },
+  "open-brewery-db-55432cf0": {
+    "title": "查询圣迭戈的啤酒厂",
+    "endpoint": "https://api.openbrewerydb.org/v1/breweries?by_city=san_diego&per_page=3",
+    "docs": "https://www.openbrewerydb.org/documentation",
+    "params": [
+      [
+        "by_city",
+        "按城市筛选；示例使用 san_diego。"
+      ],
+      [
+        "per_page",
+        "限制返回条数。"
+      ]
+    ],
+    "result": "读取数组里的 name、brewery_type 和 city。",
+    "note": "部分条目没有坐标或网站；使用这些可选字段前检查空值。",
+    "responseType": "json",
+    "check": "0.name",
+    "verified": true,
+    "live": true
+  },
+  "open-food-facts-694c406e": {
+    "title": "按条形码读取食品资料",
+    "endpoint": "https://world.openfoodfacts.org/api/v2/product/3017620422003.json?fields=product_name%2Cnutrition_grades%2Cnutriments",
+    "docs": "https://openfoodfacts.github.io/openfoodfacts-server/api/",
+    "params": [
+      [
+        "3017620422003",
+        "食品条码。"
+      ],
+      [
+        "fields",
+        "只返回商品名、营养等级与营养成分。"
+      ]
+    ],
+    "result": "status 为 1 时读取 product.product_name；营养成分在 product.nutriments。",
+    "note": "数据由社区维护，可能缺失。接入正式应用时设置可识别的 User-Agent 并遵守许可。",
+    "responseType": "json",
+    "check": "product.product_name",
+    "verified": true,
+    "live": false
+  },
+  "open-trivia-88a52e6a": {
+    "title": "获取三道选择题",
+    "endpoint": "https://opentdb.com/api.php?amount=3&type=multiple",
+    "docs": "https://opentdb.com/api_config.php",
+    "params": [
+      [
+        "amount",
+        "题目数量。"
+      ],
+      [
+        "type",
+        "multiple 表示多选项题目。"
+      ]
+    ],
+    "result": "response_code 为 0 时，从 results 读取题目和正确、错误选项；展示前打乱选项顺序。",
+    "note": "字符串可能含 HTML 实体。使用文本节点渲染内容，并遵守接口的请求间隔。",
+    "responseType": "json",
+    "check": "results.0.question",
+    "verified": true,
+    "live": true
+  },
+  "rick-and-morty-08c3754d": {
+    "title": "读取角色 Rick Sanchez",
+    "endpoint": "https://rickandmortyapi.com/api/character/1",
+    "docs": "https://rickandmortyapi.com/documentation/#get-a-single-character",
+    "params": [
+      [
+        "1",
+        "角色的数字 ID。"
+      ]
+    ],
+    "result": "name、status、species 和 image 可组成一张角色资料卡。",
+    "note": "要批量列出角色时，按 info.next 分页，并检查空值。",
+    "responseType": "json",
+    "check": "name",
+    "verified": true,
+    "live": true
+  },
+  "xkcd-f8fc0597": {
+    "title": "读取一页指定编号的漫画",
+    "endpoint": "https://xkcd.com/614/info.0.json",
+    "docs": "https://xkcd.com/json.html",
+    "params": [
+      [
+        "614",
+        "漫画编号；不带编号的 /info.0.json 返回最新漫画。"
+      ]
+    ],
+    "result": "title 是标题，img 是图片地址，alt 是说明文字，可作为图片替代文本。",
+    "note": "检查漫画使用许可；网站可能不允许浏览器跨域读取 JSON，可在服务端请求。",
+    "responseType": "json",
+    "check": "img",
+    "verified": true,
+    "live": false
+  },
+  "zippopotam-us-3b9b5841": {
+    "title": "用邮编查询地点",
+    "endpoint": "https://api.zippopotam.us/us/90210",
+    "docs": "https://www.zippopotam.us/",
+    "params": [
+      [
+        "us / 90210",
+        "路径中的国家代码和邮编，邮编应作为字符串保留前导零。"
+      ]
+    ],
+    "result": "在 places 数组里读取 place name、state、latitude 和 longitude。",
+    "note": "一个邮编可能对应多个地点；坐标通常代表区域，无法精确到地址。",
+    "responseType": "json",
+    "check": "places.0.place name",
+    "verified": true,
+    "live": true
+  },
+  "tvmaze-9e96a3f1": {
+    "title": "读取编号为 1 的剧集",
+    "endpoint": "https://api.tvmaze.com/shows/1",
+    "docs": "https://www.tvmaze.com/api",
+    "params": [
+      [
+        "1",
+        "TVMaze 的剧集 ID。可先搜索剧名再取 ID。"
+      ]
+    ],
+    "result": "读取 name、premiered、genres 和 image；summary 可能带 HTML。",
+    "note": "把摘要当作外部内容处理，展示时转成纯文本或先清理 HTML。",
+    "responseType": "json",
+    "check": "name",
+    "verified": true,
+    "live": true
+  },
+  "usgs-earthquake-hazards-program-c78ac709": {
+    "title": "查询一段历史地震记录",
+    "endpoint": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2024-01-01&endtime=2024-01-03&minmagnitude=5&limit=3",
+    "docs": "https://earthquake.usgs.gov/fdsnws/event/1/",
+    "params": [
+      [
+        "starttime / endtime",
+        "查询起止时间，示例使用 UTC 日期。"
+      ],
+      [
+        "minmagnitude / limit",
+        "最小震级和最多返回事件数。"
+      ]
+    ],
+    "result": "从 features 读取事件；properties.mag 是震级，geometry.coordinates 顺序为经度、纬度、深度。",
+    "note": "不要用这个历史查询作为实时告警。分页时保持时间窗口和排序稳定。",
+    "responseType": "json",
+    "check": "features.0.properties.mag",
+    "verified": true,
+    "live": true
+  },
+  "wikidata-f7d49e34": {
+    "title": "读取维基数据实体 Q42",
+    "endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q42&props=labels&languages=zh&format=json&origin=*",
+    "docs": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+    "params": [
+      [
+        "ids",
+        "维基数据实体 ID；Q42 代表道格拉斯·亚当斯。"
+      ],
+      [
+        "props / languages",
+        "请求 labels，并限制为中文 zh。"
+      ],
+      [
+        "origin",
+        "匿名跨域请求时依文档传入 *。"
+      ]
+    ],
+    "result": "从 entities.Q42.labels.zh.value 读取中文标签。其他实体可能没有中文标签，接入时准备缺失值或回退语言。",
+    "note": "单个实体的公开读取无需 OAuth；编辑或某些接口操作可能需要认证。",
+    "responseType": "json",
+    "check": "entities.Q42.labels.zh.value",
+    "verified": true,
+    "live": true
+  },
+  "wikipedia-fc60d1d1": {
+    "title": "查询一个维基百科词条的链接",
+    "endpoint": "https://en.wikipedia.org/w/api.php?action=query&titles=Shanghai&prop=info&inprop=url&format=json&formatversion=2&origin=*",
+    "docs": "https://www.mediawiki.org/wiki/API:Info",
+    "params": [
+      [
+        "titles",
+        "词条标题；可按目标语言替换域名和标题。"
+      ],
+      [
+        "prop / inprop",
+        "info 请求页面信息；url 让结果包含页面地址。"
+      ],
+      [
+        "origin",
+        "匿名跨域读取时按 MediaWiki 文档传入 *。"
+      ]
+    ],
+    "result": "在 query.pages[0] 中读取 title 和 fullurl，注意 missing 字段。",
+    "note": "公开读取无需 OAuth；展示词条内容时遵守相应许可和署名规则。",
+    "responseType": "json",
+    "check": "query.pages.0.fullurl",
+    "verified": true,
+    "live": true
+  },
+  "datamuse-ff810a45": {
+    "title": "查询与 ocean 意义相近的词",
+    "endpoint": "https://api.datamuse.com/words?ml=ocean&max=5",
+    "docs": "https://www.datamuse.com/api/",
+    "params": [
+      [
+        "ml",
+        "means like，输入要匹配的英文词语。"
+      ],
+      [
+        "max",
+        "最多返回条数。"
+      ]
+    ],
+    "result": "响应是数组；读取 word 获取词语，score 用于相对排序。",
+    "note": "score 不是置信概率；按场景过滤近似词或短语。",
+    "responseType": "json",
+    "check": "0.word",
+    "verified": true,
+    "live": true
+  },
+  "advice-slip-e5593339": {
+    "title": "获取一条随机建议",
+    "endpoint": "https://api.adviceslip.com/advice",
+    "docs": "https://api.adviceslip.com/",
+    "params": [],
+    "result": "读取 slip.advice 作为文案，slip.id 是建议编号。",
+    "note": "同一地址短时间内可能返回缓存结果。随机建议适合内容演示。",
+    "responseType": "json",
+    "check": "slip.advice",
+    "verified": true,
+    "live": true
+  },
+  "lorem-picsum-50934f7f": {
+    "title": "查询占位图片的来源",
+    "endpoint": "https://picsum.photos/id/237/info",
+    "docs": "https://picsum.photos/",
+    "params": [
+      [
+        "237",
+        "图片编号；固定编号可以让原型每次显示同一张图。"
+      ]
+    ],
+    "result": "读取 author、width、height 与 download_url；可用 /id/237/400/240 获取指定大小图片。",
+    "note": "部署前核对图片许可和署名要求。",
+    "responseType": "json",
+    "check": "author",
+    "verified": true,
+    "live": true
+  },
+  "http-cat-0ba340fa": {
+    "title": "读取 HTTP 200 的猫咪插图",
+    "endpoint": "https://http.cat/200",
+    "docs": "https://http.cat/",
+    "params": [
+      [
+        "200",
+        "要展示的 HTTP 状态码，例如 200、404 或 500。"
+      ]
+    ],
+    "result": "响应是图片。直接把这个 URL 放进 <img src>，不需要 JSON 解析。",
+    "note": "图片描述的状态码与下载图片请求自身的状态码是两回事。",
+    "responseType": "image",
+    "check": "@image",
+    "verified": true,
+    "live": false
+  },
+  "randomdog-2491cbc6": {
+    "title": "获取一条随机狗狗媒体链接",
+    "endpoint": "https://random.dog/woof.json",
+    "docs": "https://random.dog/",
+    "params": [],
+    "result": "读取 url；根据文件类型决定用图片还是视频组件。",
+    "note": "返回可能包含视频。网页应检查文件类型并避免自动播放。",
+    "responseType": "json",
+    "check": "url",
+    "verified": true,
+    "live": true
+  },
+  "random-useless-facts-d322ec05": {
+    "title": "获取一条随机冷知识",
+    "endpoint": "https://uselessfacts.jsph.pl/api/v2/facts/random?language=en",
+    "docs": "https://uselessfacts.jsph.pl/",
+    "params": [
+      [
+        "language",
+        "示例选择英文 en；支持的语言以文档为准。"
+      ]
+    ],
+    "result": "读取 text 作为冷知识内容，source_url 可用于显示出处。",
+    "note": "随机内容在公开展示前适合先做筛选。",
+    "responseType": "json",
+    "check": "text",
+    "verified": true,
+    "live": true
+  },
+  "coinpaprika-fecdd42e": {
+    "title": "读取比特币兑美元报价",
+    "endpoint": "https://api.coinpaprika.com/v1/tickers/btc-bitcoin?quotes=USD",
+    "docs": "https://docs.coinpaprika.com/api-reference/tickers/get-ticker-for-a-specific-coin",
+    "params": [
+      [
+        "btc-bitcoin",
+        "Coinpaprika 的币种 ID。"
+      ],
+      [
+        "quotes",
+        "需要的计价币，示例为 USD。"
+      ]
+    ],
+    "result": "读取 quotes.USD.price 与 last_updated，展示报价时附上时间。",
+    "note": "价格是数据商的市场报价，可能延迟。保留原始精度，展示时再四舍五入。",
+    "responseType": "json",
+    "check": "quotes.USD.price",
+    "verified": true,
+    "live": true
+  },
+  "gutendex-e87ecbdd": {
+    "title": "查找古登堡计划的电子书",
+    "endpoint": "https://gutendex.com/books/?search=pride%20and%20prejudice",
+    "docs": "https://gutendex.com/",
+    "params": [
+      [
+        "search",
+        "按书名或作者关键词搜索。"
+      ]
+    ],
+    "result": "results 包含 title、authors 和 formats；根据格式选择可用的电子书地址。",
+    "note": "公共领域状态随地区而异；再分发前核对对应地区的版权。",
+    "responseType": "json",
+    "check": "results.0.title",
+    "verified": false,
+    "live": false
+  },
+  "nasa-becb4405": {
+    "title": "获取指定日期的每日天文图片",
+    "endpoint": "https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY&date=2024-04-08",
+    "docs": "https://api.nasa.gov/#apod",
+    "params": [
+      [
+        "api_key",
+        "官方公开 DEMO_KEY 可试用；正式使用申请自己的密钥。"
+      ],
+      [
+        "date",
+        "YYYY-MM-DD 格式，示例查询历史日期。"
+      ]
+    ],
+    "result": "title 和 explanation 是标题和说明；根据 media_type 处理 url 指向的图片或视频。",
+    "note": "DEMO_KEY 有较低配额。正式密钥只保存在服务端，媒体版权以返回说明为准。",
+    "responseType": "json",
+    "check": "media_type",
+    "verified": true,
+    "live": false
+  },
+  "postman-echo-b40de943": {
+    "title": "验证查询参数是否正确发送",
+    "endpoint": "https://postman-echo.com/get?topic=api&language=zh-CN",
+    "docs": "https://learning.postman.com/docs/developer/echo-api/",
+    "params": [
+      [
+        "topic / language",
+        "示例的查询参数，可更换名称和值。"
+      ]
+    ],
+    "result": "args 回显参数，headers 回显请求头，可用来排查编码与请求格式。",
+    "note": "回显服务会接收你发送的内容。只用测试值，不传密钥、令牌或个人数据。",
+    "responseType": "json",
+    "check": "args.topic",
+    "verified": true,
+    "live": false
+  },
+  "federal-register-b0324897": {
+    "title": "读取三条美国联邦公报记录",
+    "endpoint": "https://www.federalregister.gov/api/v1/documents.json?per_page=3",
+    "docs": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+    "params": [
+      [
+        "per_page",
+        "每页记录数。可按文档增加日期或机构条件。"
+      ]
+    ],
+    "result": "从 results 读取 title、publication_date 和 html_url。",
+    "note": "保留文件编号和官方链接；需要法律效力时查阅正式出版的公报。",
+    "responseType": "json",
+    "check": "results.0.title",
+    "verified": true,
+    "live": true
+  },
+  "nobel-prize-59237fd4": {
+    "title": "查询 2023 年物理学奖",
+    "endpoint": "https://api.nobelprize.org/2.1/nobelPrizes?nobelPrizeYear=2023&nobelPrizeCategory=phy&limit=3",
+    "docs": "https://www.nobelprize.org/about/developer-zone-2/",
+    "params": [
+      [
+        "nobelPrizeYear",
+        "获奖年份。"
+      ],
+      [
+        "nobelPrizeCategory",
+        "phy 表示物理学。"
+      ]
+    ],
+    "result": "从 nobelPrizes 取 awardYear、category 和 laureates；多语言字段以语言代码为键。",
+    "note": "多人共享一个奖项时，保留各获奖者及份额。",
+    "responseType": "json",
+    "check": "nobelPrizes.0.awardYear",
+    "verified": true,
+    "live": true
+  },
+  "nasa-power-070076a8": {
+    "title": "获取北京三天的历史日均温",
+    "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M&community=RE&longitude=116.41&latitude=39.90&start=20240101&end=20240103&format=JSON",
+    "docs": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+    "params": [
+      [
+        "parameters",
+        "T2M 表示距地面两米的气温。"
+      ],
+      [
+        "latitude / longitude",
+        "查询点经纬度。"
+      ],
+      [
+        "start / end",
+        "YYYYMMDD 格式的起止日期。"
+      ]
+    ],
+    "result": "读取 properties.parameter.T2M，以日期为键获取气温。参数单位可在响应的参数元数据中查看。",
+    "note": "查看 header 的缺测值定义，并保留数据来源和时间标准。",
+    "responseType": "json",
+    "check": "properties.parameter.T2M",
+    "verified": true,
+    "live": true
+  },
+  "spacex-d4185a3c": {
+    "title": "读取发射档案样本",
+    "endpoint": "https://api.spacexdata.com/v5/launches/latest",
+    "docs": "https://github.com/r-spacex/SpaceX-API",
+    "params": [
+      [
+        "latest",
+        "返回该档案中最后一条已收录的发射。"
+      ]
+    ],
+    "result": "读取 name、date_utc、success 和 links；以 date_utc 判断数据时效。",
+    "note": "这是社区维护的档案接口，最后一条收录记录可能不是现实中最近的一次发射。",
+    "responseType": "json",
+    "check": "name",
+    "verified": false,
+    "live": false
+  },
+  "rest-countries-a52eabee": {
+    "title": "按国家代码查询加拿大",
+    "endpoint": "https://api.restcountries.com/countries/v5/codes.alpha_2/CA?pretty=1",
+    "docs": "https://restcountries.com/",
+    "params": [
+      [
+        "CA",
+        "ISO 3166-1 二字母国家代码。"
+      ],
+      [
+        "Authorization",
+        "官方公开演示令牌只用于试用。正式接入申请自己的密钥。"
+      ]
+    ],
+    "result": "读取 names.common、codes.alpha_2 及 currencies 等国家字段。",
+    "note": "上游目录记录为无需鉴权；当前 v5 示例使用官方公开演示令牌。本次演示请求返回 403；正式接入请按官网要求申请自己的令牌，并在服务端使用。",
+    "responseType": "json",
+    "check": "names.common",
+    "headers": {
+      "Authorization": "Bearer rc_live_demo"
+    },
+    "verified": false,
+    "live": false
+  }
+}

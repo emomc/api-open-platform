@@ -1,0 +1,95 @@
+/* School-site header: white school identity and two navigation rows over the image. */
+:root { --header-expanded-height: 157px; --header-compact-height: 100px; --site-header-height: 100px; }
+body { padding-top: var(--site-header-height); }
+body[data-view="catalog"] { padding-top: 0; }
+body:has(.site-header.is-menu-open) { overflow: hidden; }
+.site-header { position: fixed; inset: 0 0 auto; z-index: 10; width: 100%; padding: 16px 0 12px; color: #fff; background: transparent; box-shadow: 0 3px 16px #002c4540; transition: padding .3s ease,box-shadow .3s ease; }
+.site-header::before { position: absolute; z-index: 0; content: ""; inset: 0 0 auto; height: 100%; background: #006ca5; transition: height .3s ease; }
+.site-header.is-overlay { padding: 24px 0 52px; background: linear-gradient(180deg,#001f35c9,#002a4480 62%,transparent); box-shadow: none; }
+.site-header.is-overlay::before { height: 4px; }
+html[data-motion="on"] .site-header { transition: padding .3s ease,box-shadow .3s ease; }
+.school-header-inner { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 30px; width: 94%; max-width: 1820px; margin-inline: auto; }
+.site-header .school-logo-link { display: block; flex: 0 0 auto; }
+.site-header .school-logo { display: block; width: 320px; height: auto; transition: width .3s ease; }
+.site-header.is-overlay .school-logo { width: 360px; }
+.header-right { display: flex; flex: 1; flex-direction: column; gap: 6px; min-width: 0; max-width: 1120px; }
+.header-utility { display: flex; align-items: center; justify-content: end; gap: 18px; min-height: 22px; color: #f1f6fa; font-size: 12px; white-space: nowrap; }
+.header-utility > a { position: relative; display: block; padding-block: 3px; opacity: .88; }
+.header-utility > a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #fff; transform: scaleX(0); transform-origin: right; transition: transform .22s ease; }
+.header-utility > a:hover { opacity: 1; }
+.header-utility > a:hover::after { transform: scaleX(1); transform-origin: left; }
+.header-title { margin-right: auto; font-weight: 600; }
+.header-cobuild { font-size: 10px; color: #d2e4f0; margin-right: auto; }
+.site-header .intro-replay,.site-header .motion-toggle { display: inline-flex; align-items: center; gap: 5px; margin: 0; padding: 3px 0; border: 0; background: none; font: 11px/1.5 var(--font); color: #edf5fa; white-space: nowrap; }
+.site-header .intro-replay:hover,.site-header .motion-toggle:hover { color: #ffe2a5; }
+.site-header .intro-replay > span,.site-header .motion-toggle-label { display: inline; }
+.site-header .motion-toggle[aria-pressed="false"] { opacity: .7; }
+.site-header .intro-replay svg,.site-header .motion-toggle-icon { width: 13px; height: 13px; }
+.site-header .topnav { display: flex; position: relative; align-items: stretch; justify-content: space-between; gap: 20px; width: 100%; min-height: 44px; }
+.site-header .topnav a { display: inline-flex; position: relative; align-items: center; justify-content: center; gap: 6px; align-self: stretch; color: white; font: 500 18px/44px var(--font); text-shadow: 0 1px 5px #00355238; white-space: nowrap; }
+.site-header .topnav a:hover,.site-header .topnav a[aria-current] { color: #ffe0a0; font-weight: 500; }
+.site-header .topnav a::before { display: none; }
+.site-header .topnav a[aria-current]::after { background: #ffbb36; border-radius: 2px; bottom: 0; }
+.site-header .nav-marker { background: #ffbb36; bottom: 0; }
+.site-header #nav-favorite-count { background: #ffffff24; color: white; font-size: 10px; }
+.header-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 17px; }
+.header-search { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #ffffff70; border-radius: 50%; background: #ffffff12; color: white; font-size: 24px; transition: background .2s,border-color .2s; }
+.header-search:hover { background: #ffffff26; border-color: #f0d19a; }
+.header-menu { display: none; }
+.header-backdrop { display: none; }
+.site-header :focus-visible { outline-color: #f0d19a; }
+.hero-inner { min-height: 100vh; min-height: 100svh; padding-top: calc(var(--header-expanded-height) + 36px); padding-bottom: 100px; }
+#main-content,#browse,#co-building { scroll-margin-top: calc(var(--header-compact-height) + 20px); }
+
+@media (max-width: 1300px) {
+  :root { --header-expanded-height: 145px; --header-compact-height: 92px; }
+  .school-header-inner { gap: 23px; }
+  .site-header .school-logo { width: 285px; }
+  .site-header.is-overlay .school-logo { width: 310px; }
+  .header-cobuild { display: none; }
+  .header-utility { gap: 15px; font-size: 11px; }
+  .site-header .topnav { gap: 17px; }
+  .site-header .topnav a { font-size: 16px; }
+  .header-search { width: 44px; height: 44px; font-size: 22px; }
+}
+@media (max-width: 1024px) {
+  :root { --header-expanded-height: 126px; --header-compact-height: 92px; }
+  .site-header { padding: 12px 0; }
+  .site-header.is-overlay { padding: 18px 0 40px; }
+  .school-header-inner { width: 92%; gap: 20px; }
+  .site-header .school-logo,.site-header.is-overlay .school-logo { width: 300px; }
+  .header-search { width: 38px; height: 38px; font-size: 20px; }
+  .header-menu { position: relative; display: grid; align-content: center; gap: 6px; width: 31px; height: 38px; padding: 0; border: 0; background: none; color: white; }
+  .header-menu > span { display: block; width: 29px; height: 2px; background: currentColor; transition: rotate .25s,translate .25s,opacity .2s; }
+  .is-menu-open .header-menu > span:nth-child(1) { translate: 0 8px; rotate: 45deg; }
+  .is-menu-open .header-menu > span:nth-child(2) { opacity: 0; }
+  .is-menu-open .header-menu > span:nth-child(3) { translate: 0 -8px; rotate: -45deg; }
+  .header-right { position: fixed; z-index: 2; top: var(--site-header-height); left: 0; right: 0; display: flex; flex-direction: column-reverse; gap: 22px; max-width: none; max-height: calc(100dvh - var(--site-header-height)); overflow: auto; padding: 18px 5% 25px; background: #006ca5; border-top: 1px solid #ffffff24; opacity: 0; visibility: hidden; pointer-events: none; translate: 0 -10px; transition: opacity .22s,translate .22s,visibility .22s; }
+  .is-menu-open .header-right { opacity: 1; visibility: visible; pointer-events: auto; translate: 0 0; }
+  .is-menu-open .header-backdrop { display: block; position: fixed; z-index: 1; inset: var(--site-header-height) 0 0; background: #001d328a; backdrop-filter: blur(3px); }
+  .site-header .topnav { flex-direction: column; gap: 0; }
+  .site-header .topnav a { justify-content: start; min-height: 49px; padding-inline: 9px; border-bottom: 1px solid #ffffff24; font-size: 16px; line-height: 1.6; text-shadow: none; }
+  .site-header .topnav a[aria-current] { background: #ffffff0c; color: #ffe0a0; }
+  .site-header .topnav a::after,.site-header .nav-marker { display: none; }
+  .header-utility { display: flex; flex-wrap: wrap; justify-content: start; gap: 14px 24px; white-space: normal; font-size: 12px; }
+  .header-title { width: 100%; margin: 0; color: #d8edf9; font-size: 13px; letter-spacing: .05em; }
+  .site-header .intro-replay,.site-header .motion-toggle { font-size: 12px; }
+}
+@media (max-width: 700px) {
+  :root { --header-expanded-height: 96px; --header-compact-height: 70px; }
+  .site-header { padding: 8px 0; }
+  .site-header.is-overlay { padding: 14px 0 26px; }
+  .site-header .school-logo,.site-header.is-overlay .school-logo { width: min(61vw,255px); }
+  .school-header-inner { gap: 15px; }
+  .header-actions { gap: 13px; }
+  .header-search { width: 33px; height: 33px; font-size: 18px; }
+  .header-menu { width: 27px; height: 34px; }
+  .header-menu > span { width: 25px; }
+  .hero-inner { padding-top: calc(var(--header-expanded-height) + 25px); padding-bottom: 90px; }
+}
+@media (max-height: 700px) {
+  .hero-inner { padding-top: calc(var(--header-expanded-height) + 20px); padding-bottom: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header,.site-header *,.site-header::before { transition: none !important; }
+}
